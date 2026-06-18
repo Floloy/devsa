@@ -43,50 +43,49 @@ export default function HomePage() {
     <>
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="w-full bg-[#FFF7ED]">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-4 py-8 sm:px-6 md:py-11 lg:grid-cols-[0.9fr_1.2fr_0.9fr] lg:gap-1 lg:px-8">
-          <div className="flex min-h-[260px] items-center justify-start lg:min-h-[520px]">
-            <div className="relative -ml-10 h-[240px] w-full max-w-[300px] lg:-ml-30 lg:h-[500px] lg:max-w-[432px]">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-2 px-4 pt-0 pb-3 sm:px-6 md:grid-cols-2 md:gap-6 md:pt-0 md:pb-6 lg:px-8">
+          <div className="order-first flex justify-center md:order-last md:justify-end">
+            <div className="relative h-[240px] w-[240px] sm:h-[260px] sm:w-[260px] md:h-[420px] md:w-[360px] lg:h-[500px] lg:w-[420px]">
               <Image
-                src="/images/logo-gqs.png"
-                alt="Logo GQS — Graciela Quipuzco Sánchez Contadora"
+                src="/images/contador.png"
+                alt="Graciela Quipuzco Sánchez - Contadora Pública en Perú"
                 fill
-                sizes="(min-width: 1024px) 32vw, 240px"
-                className="object-contain object-left"
+                sizes="(min-width: 1024px) 420px, (min-width: 768px) 360px, 240px"
+                className="-translate-y-2 rounded-2xl object-contain object-top md:-translate-y-3 md:rounded-none"
                 priority
               />
             </div>
           </div>
 
-          <div className="flex min-h-[260px] flex-col items-center justify-end px-2 pb-2 text-center lg:min-h-[520px] lg:px-3 lg:pb-10">
-            <h1 className="font-serif text-xl font-bold tracking-tight text-dark md:text-2xl lg:text-[2rem]">
+          <div className="order-last flex flex-col items-center gap-0 text-center md:order-first md:items-center md:gap-0 md:text-center">
+            <Image
+              src="/images/logo-gqs.png"
+              alt="Logo GQS"
+              width={440}
+              height={440}
+              sizes="(min-width: 1024px) 440px, (min-width: 768px) 320px, 180px"
+              quality={100}
+              className="-mt-6 md:-mt-3 lg:-mt-30 w-[180px] md:w-[320px] lg:w-[440px] h-auto"
+              priority
+            />
+
+            <h1 className="-mt-8 md:-mt-12 lg:-mt-16 font-serif text-sm font-bold tracking-tight text-dark md:text-base lg:text-lg">
               Tu contadora de confianza
             </h1>
-            <div className="mt-4 h-1 w-12 rounded-full bg-primary" />
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-secondary md:text-[0.95rem] lg:text-base">
+
+            <p className="max-w-xl text-[11px] leading-5 text-secondary md:text-xs lg:text-sm">
               Deja de enredarte con SUNAT, de preocuparte por multas o de perder tiempo en trámites que no entiendes.
               Conmigo llevas tus cuentas al día, cumples con tus obligaciones y te enfocas en hacer crecer tu negocio.
             </p>
-          </div>
 
-          <div className="flex min-h-[260px] items-center justify-end lg:min-h-[520px]">
-            <div className="mr-[-2.5rem] flex w-full max-w-[280px] flex-col items-center lg:-mr-32 lg:max-w-[380px]">
-              <div className="relative h-[220px] w-full lg:h-[450px]">
-                <Image
-                  src="/images/contador.png"
-                  alt="Graciela Quipuzco Sánchez - Contadora Pública en Perú"
-                  fill
-                  sizes="(min-width: 1024px) 28vw, 220px"
-                  className="object-contain object-right-bottom"
-                />
-              </div>
+            <div className="mt-3 h-1 w-10 rounded-full bg-primary" />
 
-              <Link
-                href={ROUTES.CONTACT}
-                className="mt-5 lg:ml-12 inline-flex h-12 items-center justify-center rounded-full border-2 border-primary px-7 text-base font-semibold text-primary transition-colors duration-200 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
-              >
-                Contáctame
-              </Link>
-            </div>
+            <Link
+              href={ROUTES.CONTACT}
+              className="mt-4 inline-flex h-11 items-center justify-center rounded-full border-2 border-primary px-7 text-sm font-semibold text-primary transition-colors duration-200 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 md:h-12 md:text-base"
+            >
+              Contáctame
+            </Link>
           </div>
         </div>
       </section>
