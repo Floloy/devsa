@@ -25,6 +25,17 @@
 *.pem
 *.md
 
+# editor and local assistant files
+/.vscode/
+/.idea/
+/.copilot/
+/.claude/
+AGENTS.md
+CLAUDE.md
+_claude-read.txt
+app/servicios/srv-b01.txt
+/scripts/
+
 # debug
 npm-debug.log*
 yarn-debug.log*
@@ -38,8 +49,7 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
-# Plantilla pública de variables (sí se versiona)
-!.env.example
+.env.example
 
 # vercel
 .vercel

@@ -1,29 +1,29 @@
 // Constantes de la aplicación
 
-export const APP_NAME = 'Web GQS';
+export const APP_NAME = 'DEVSA';
 export const APP_DESCRIPTION =
-  'Asesoría contable personal en Perú con una experiencia clara, confiable y profesional';
-export const SITE_URL = 'https://www.web-gqs.pe';
+  'Consultoría de TI en Perú. Arquitectura de software, cloud computing y transformación digital para empresas.';
+export const SITE_URL = 'https://www.devsa.pe';
 export const DEFAULT_OG_IMAGE = '/images/og-default.svg';
 
 export const COMPANY_INFO = {
-  legalName: 'Web GQS S.A.C.',
-  tradeName: 'Web GQS',
+  legalName: 'DESARROLLO ESTRATEGIA SOLUCIONES AVANZADAS S.A.C.',
+  tradeName: 'DEVSA',
   description:
-    'Empresa de servicios profesionales en Perú enfocada en consultoría, optimización operativa y acompañamiento estratégico.',
-  email: 'contacto@web-gqs.pe',
-  phone: '+51 999 999 999',
-  addressLocality: 'Lima',
-  addressRegion: 'Lima',
-  postalCode: '15001',
+    'Consultoría de TI en Perú especializada en arquitectura de software, cloud computing, ciberseguridad y transformación digital.',
+  email: 'contacto@devsa.pe',
+  phone: '+51 955 594 411',
+  addressLocality: 'Trujillo',
+  addressRegion: 'La Libertad',
+  postalCode: '',
   addressCountry: 'PE',
-  streetAddress: 'Av. Ejemplo 123, Miraflores',
-  priceRange: '$$',
+  streetAddress: '',
+  priceRange: '$$$',
   image: '/images/og-default.svg',
   sameAs: [
-    'https://www.linkedin.com/company/web-gqs',
-    'https://www.facebook.com/web-gqs',
-    'https://www.instagram.com/web-gqs',
+    'https://www.linkedin.com/company/devsa-it',
+    'https://www.facebook.com/devsa-it',
+    'https://www.instagram.com/devsa-it',
   ],
 } as const;
 
@@ -34,7 +34,10 @@ export const ROUTES = {
   BENEFITS: '/beneficios',
   TESTIMONIALS: '/testimonios',
   CONTACT: '/contacto',
-  PRIVACY: '/privacy',
+  PRIVACY: '/privacidad',
+  LEGAL_NOTICE: '/aviso-legal',
+  COOKIES: '/cookies',
+  TERMS: '/terminos',
 };
 
 export const API_ROUTES = {
@@ -50,3 +53,4 @@ export const ERROR_MESSAGES = {
 // Tiempos de expiración
 export const SESSION_TIMEOUT = 30 * 24 * 60 * 60 * 1000; // 30 días en ms
 export const TOKEN_EXPIRY = 1 * 60 * 60 * 1000; // 1 hora en ms
+

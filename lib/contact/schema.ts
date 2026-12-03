@@ -23,7 +23,11 @@ const baseContactSchema = z.object({
 
 export const contactRequestSchema = baseContactSchema.extend({
   website: z.string().max(0).optional().or(z.literal('')),
-  turnstileToken: z.string().min(10, 'Completa la verificación anti-spam.'),
+  marketingConsent: z.boolean().optional().default(false),
+  turnstileToken: z
+    .string()
+    .min(10, 'Completa la verificación anti-spam.')
+    .max(4096, 'La verificación anti-spam no es válida.'),
 });
 
 export const contactContentSchema = baseContactSchema;

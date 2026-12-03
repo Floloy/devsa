@@ -1,72 +1,135 @@
-import type { Config } from 'tailwindcss';
+import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+
   theme: {
+    container: {
+      center: true,
+      padding: {
+        DEFAULT: "1.5rem",
+        sm: "1.5rem",
+        md: "2rem",
+        lg: "2rem",
+        xl: "2rem",
+        "2xl": "2rem",
+      },
+      screens: {
+        sm: "640px",
+        md: "768px",
+        lg: "1024px",
+        xl: "1200px",
+        "2xl": "1280px",
+      },
+    },
+
     extend: {
       colors: {
-        primary: {
-          50: '#FFF7ED',
-          100: '#FFEDD5',
-          200: '#FED7AA',
-          300: '#FDBA74',
-          400: '#FB923C',
-          500: '#F97316',
-          600: '#EA580C',
-          700: '#C2410C',
-          800: '#9A3412',
-          900: '#7C2D12',
-        },
-        dark: {
-          50: '#E8EEF5',
-          100: '#C5D0DF',
-          200: '#A2B3CA',
-          300: '#7F96B4',
-          400: '#5B799F',
-          500: '#375D89',
-          600: '#21436E',
-          700: '#163454',
-          800: '#10273E',
-          900: '#0F2B4C',
-        },
-        background: '#F0F4F8',
-        surface: '#FFFFFF',
-        secondary: {
-          50: '#F9FAFB',
-          100: '#F3F4F6',
-          200: '#E5E7EB',
-          300: '#D1D5DB',
-          400: '#9CA3AF',
-          500: '#6B7280',
-          600: '#4B5563',
-          700: '#374151',
-          800: '#1F2937',
-          900: '#111827',
-        },
-        accent: {
-          50: '#FFF7ED',
-          100: '#FFEDD5',
-          200: '#FED7AA',
-          300: '#FDBA74',
-          400: '#FB923C',
-        },
+        primary: "#0A192F",
+        secondary: "#006B58",
+
+        background: "#F7F9FB",
+        surface: "#FFFFFF",
+
+        "surface-container-low": "#F2F4F6",
+        "surface-container": "#ECEEF0",
+        "surface-container-high": "#E6E8EA",
+        "surface-container-highest": "#E0E3E5",
+
+        "surface-variant": "#E0E3E5",
+
+        "on-primary": "#FFFFFF",
+        "on-secondary": "#FFFFFF",
+
+        "on-surface": "#191C1E",
+        "on-surface-variant": "#44474D",
+
+        outline: "#75777E",
+        "outline-variant": "#C5C6CD",
+
+        "primary-container": "#0D1C32",
+        "secondary-container": "#5FFBD6",
+
+        tertiary: "#0A192F",
       },
+
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
+        sans: ["Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"],
       },
+
+      fontSize: {
+        hero: [
+          "4rem",
+          {
+            lineHeight: "1.05",
+            fontWeight: "700",
+          },
+        ],
+
+        h1: [
+          "3rem",
+          {
+            lineHeight: "1.1",
+            fontWeight: "700",
+          },
+        ],
+
+        h2: [
+          "2.25rem",
+          {
+            lineHeight: "1.2",
+            fontWeight: "700",
+          },
+        ],
+
+        h3: [
+          "1.5rem",
+          {
+            lineHeight: "1.3",
+            fontWeight: "600",
+          },
+        ],
+
+        body: [
+          "1rem",
+          {
+            lineHeight: "1.8",
+          },
+        ],
+
+        lead: [
+          "1.125rem",
+          {
+            lineHeight: "1.9",
+          },
+        ],
+      },
+
+      maxWidth: {
+        content: "720px",
+      },
+
       boxShadow: {
-        soft: '0 18px 40px rgba(15, 43, 76, 0.08)',
-        elevated: '0 24px 60px rgba(15, 43, 76, 0.12)',
+        soft: "0 12px 30px rgba(15,23,42,.08)",
+        elevated: "0 24px 60px rgba(15,23,42,.12)",
       },
+
       borderRadius: {
-        xl2: '1.5rem',
+        xl: "1rem",
+        "2xl": "1.5rem",
+        "3xl": "2rem",
+      },
+
+      spacing: {
+        section: "7rem",
       },
     },
   },
+
   plugins: [],
 };
 

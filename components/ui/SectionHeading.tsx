@@ -29,12 +29,11 @@ const SectionHeading = ({
 }: SectionHeadingProps) => {
   return (
     <div className={cn('flex flex-col gap-3', alignmentStyles[alignment], className)} {...props}>
-      {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.28em] text-secondary">{eyebrow}</p>}
-      <h2 className="max-w-3xl font-serif text-3xl font-semibold tracking-tight text-dark md:text-4xl">
-        {title}
-      </h2>
-      <div className={cn('h-1 w-16 rounded-full bg-primary', alignment === 'center' && 'mx-auto')} />
-      {subtitle && <p className="max-w-2xl text-sm leading-7 text-secondary md:text-base">{subtitle}</p>}
+      {eyebrow && <p className="font-label-md text-label-md text-secondary uppercase tracking-widest">{eyebrow}</p>}
+            <h2 className="max-w-3xl font-headline-xl text-headline-xl text-primary">
+              {title}
+            </h2>
+            {subtitle && <p className="max-w-2xl font-body-md text-body-md text-on-surface-variant">{subtitle}</p>}
     </div>
   );
 };

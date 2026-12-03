@@ -10,6 +10,7 @@ type RateLimitEntry = {
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const MAX_REQUEST_BODY_BYTES = 64 * 1024;
 
 const CONTACT_ERROR_MESSAGES = {
   BAD_REQUEST: 'No se pudo procesar tu solicitud. Revisa los campos e intenta nuevamente.',
@@ -77,14 +78,25 @@ async function verifyTurnstileToken(token: string, remoteIp: string): Promise<bo
     payload.set('remoteip', remoteIp);
   }
 
-  const verificationResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: payload,
-    cache: 'no-store',
-  });
+  const abortController = new AbortController();
+  const timeout = setTimeout(() => abortController.abort(), 5_000);
+
+  let verificationResponse: Response;
+  try {
+    verificationResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: payload,
+      cache: 'no-store',
+      signal: abortController.signal,
+    });
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeout);
+  }
 
   if (!verificationResponse.ok) {
     return false;
@@ -97,8 +109,26 @@ async function verifyTurnstileToken(token: string, remoteIp: string): Promise<bo
 export async function POST(request: Request): Promise<NextResponse> {
   const requestId = crypto.randomUUID();
   const clientIp = getClientIp(request);
+  const resendApiKey = process.env['RESEND_API_KEY'];
+  const contactToEmail = process.env['CONTACT_TO_EMAIL'];
+  const contactFromEmail = process.env['CONTACT_FROM_EMAIL'];
 
   try {
+    if (!request.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+      return NextResponse.json(
+        { success: false, message: CONTACT_ERROR_MESSAGES.BAD_REQUEST },
+        { status: 415 },
+      );
+    }
+
+    const contentLength = Number(request.headers.get('content-length') ?? '0');
+    if (contentLength > MAX_REQUEST_BODY_BYTES) {
+      return NextResponse.json(
+        { success: false, message: CONTACT_ERROR_MESSAGES.BAD_REQUEST },
+        { status: 413 },
+      );
+    }
+
     const rawBody = (await request.json()) as unknown;
     const parsed = contactRequestSchema.safeParse(rawBody);
 
@@ -159,10 +189,6 @@ export async function POST(request: Request): Promise<NextResponse> {
       );
     }
 
-    const resendApiKey = process.env['RESEND_API_KEY'];
-    const contactToEmail = process.env['CONTACT_TO_EMAIL'];
-    const contactFromEmail = process.env['CONTACT_FROM_EMAIL'];
-
     if (!resendApiKey || !contactToEmail || !contactFromEmail) {
       console.error('Contact endpoint misconfiguration', {
         requestId,
@@ -200,6 +226,16 @@ export async function POST(request: Request): Promise<NextResponse> {
 
     return NextResponse.json({ success: true, message: CONTACT_ERROR_MESSAGES.SENT_OK });
   } catch (error) {
+    if (error instanceof SyntaxError) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: CONTACT_ERROR_MESSAGES.BAD_REQUEST,
+        },
+        { status: 400 },
+      );
+    }
+
     console.error('Contact endpoint failure', {
       requestId,
       message: error instanceof Error ? error.message : 'Unknown error',

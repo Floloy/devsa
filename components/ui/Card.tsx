@@ -17,12 +17,12 @@ export interface CardProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const variantStyles: Record<CardVariant, string> = {
-  service: 'border-primary/10 bg-surface',
-  testimonial: 'border-dark/10 bg-surface/95',
-  benefit: 'border-accent/60 bg-accent/20',
-  default: 'border-secondary/10 bg-surface',
-  elevated: 'border-secondary/10 bg-surface',
-  outlined: 'border-dark/15 bg-transparent',
+  service: 'border-outline-variant/50 bg-surface',
+  testimonial: 'border-outline-variant/30 bg-surface/95',
+  benefit: 'border-secondary/30 bg-secondary-container/20',
+  default: 'border-outline-variant/30 bg-surface',
+  elevated: 'border-outline-variant/30 bg-surface shadow-soft',
+  outlined: 'border-outline/15 bg-transparent',
 };
 
 const Card = ({
@@ -38,7 +38,7 @@ const Card = ({
   return (
     <article
       className={cn(
-        'group rounded-3xl border p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated md:p-7',
+        'group rounded-xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated md:p-7',
         variantStyles[variant],
         className,
       )}
@@ -46,13 +46,13 @@ const Card = ({
     >
       {(eyebrow || title || subtitle || icon) && (
         <header className="mb-4 space-y-2">
-          {icon && <div className="inline-flex rounded-2xl bg-accent/40 p-3 text-primary">{icon}</div>}
-          {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.24em] text-secondary">{eyebrow}</p>}
-          {title && <h3 className="font-serif text-2xl font-semibold text-dark">{title}</h3>}
-          {subtitle && <p className="max-w-prose text-sm leading-6 text-secondary">{subtitle}</p>}
+          {icon && <div className="inline-flex rounded-lg bg-surface-container-high p-3 text-primary">{icon}</div>}
+          {eyebrow && <p className="font-label-sm text-label-sm text-secondary uppercase tracking-widest">{eyebrow}</p>}
+          {title && <h3 className="font-headline-md text-headline-md text-primary">{title}</h3>}
+          {subtitle && <p className="font-body-md text-body-md text-on-surface-variant">{subtitle}</p>}
         </header>
       )}
-      <div className="text-sm leading-7 text-secondary md:text-base">{children}</div>
+      <div className="font-body-md text-body-md text-on-surface-variant">{children}</div>
     </article>
   );
 };

@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
 
@@ -31,6 +32,13 @@ const nextConfig: NextConfig = {
   // Headers de seguridad OWASP
   headers: async () => {
     const customHeaders: NonNullable<Awaited<ReturnType<NonNullable<NextConfig['headers']>>>> = [];
+    const isDevelopment = process.env.NODE_ENV !== "production";
+    const scriptSources = [
+      "'self'",
+      "'unsafe-inline'",
+      ...(isDevelopment ? ["'unsafe-eval'"] : []),
+      "https://challenges.cloudflare.com",
+    ].join(" ");
 
     if (process.env.NODE_ENV === "production") {
       customHeaders.push({
@@ -62,7 +70,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none';",
+              `default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src ${scriptSources}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss: https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none';`,
           },
           // X-Frame-Options - previene clickjacking (DENY = no puede ser embebido)
           {

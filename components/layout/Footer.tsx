@@ -1,70 +1,62 @@
 import Link from 'next/link';
 import { APP_NAME, ROUTES } from '@/lib/constants';
 
-const navigationLinks = [
-  { label: 'Inicio', href: ROUTES.HOME },
-  { label: 'Servicios', href: ROUTES.SERVICES },
-  { label: 'Nosotros', href: ROUTES.ABOUT },
-  { label: 'Beneficios', href: ROUTES.BENEFITS },
-  { label: 'Contacto', href: ROUTES.CONTACT },
+const serviceLinks = [
+  { label: 'Consultoría IT', href: ROUTES.SERVICES },
+  { label: 'Cloud Computing', href: ROUTES.SERVICES },
+  { label: 'Ciberseguridad', href: ROUTES.SERVICES },
+  { label: 'Software Factory', href: ROUTES.SERVICES },
 ];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/70 bg-surface/95">
-      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-3">
-          <div className="space-y-4">
-            <div>
-              <p className="font-serif text-2xl font-semibold text-dark">{APP_NAME}</p>
-              <p className="text-xs uppercase tracking-[0.28em] text-secondary">Asesoría contable</p>
-            </div>
-            <p className="max-w-sm text-sm leading-7 text-secondary">
-              Asesoría contable personal en Perú con atención cercana, orden financiero y una
-              experiencia profesional pensada para transmitir confianza.
+    <footer className="w-full border-t border-outline-variant/30 bg-primary-container text-on-primary-fixed-variant">
+      <div className="container mx-auto px-5 py-7 sm:px-8 lg:px-12 lg:py-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <div className="mb-2 font-headline-md text-headline-md font-bold text-white">{APP_NAME}</div>
+            <p className="mb-3 max-w-md text-sm leading-6 text-surface-variant opacity-80">
+              Elevando el estándar tecnológico de las empresas peruanas a través de innovación constante y arquitectura de software de clase mundial.
             </p>
           </div>
-
-          <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.24em] text-dark">Navegación</h3>
-            <ul className="space-y-3 text-sm text-secondary">
-              {navigationLinks.map((link) => (
+          <div className="lg:col-span-2">
+            <h5 className="mb-2 font-label-md text-label-md font-bold uppercase text-white">Servicios</h5>
+            <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-surface-variant">
+              {serviceLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="transition-colors hover:text-primary">
+                  <Link href={link.href} className="hover:text-secondary-fixed transition-colors">
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-
-          <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.24em] text-dark">Contacto</h3>
-            <ul className="space-y-3 text-sm text-secondary">
-              <li>Lima, Perú</li>
-              <li>
-                <a href="tel:+51999999999" className="transition-colors hover:text-primary">
-                  +51 999 999 999
-                </a>
-              </li>
-              <li>
-                <a href="mailto:contacto@contable.pe" className="transition-colors hover:text-primary">
-                  contacto@contable.pe
-                </a>
-              </li>
-              <li>
-                <Link href={ROUTES.PRIVACY} className="transition-colors hover:text-primary">
-                  Política de Privacidad
-                </Link>
-              </li>
+          <div className="lg:col-span-3">
+            <h5 className="mb-2 font-label-md text-label-md font-bold uppercase text-white">Información legal</h5>
+            <ul className="flex flex-col gap-y-2 text-xs text-surface-variant">
+              <li><Link href={ROUTES.LEGAL_NOTICE} className="hover:text-secondary-fixed transition-colors">Aviso legal</Link></li>
+              <li><Link href={ROUTES.PRIVACY} className="hover:text-secondary-fixed transition-colors">Política de privacidad</Link></li>
+              <li><Link href={ROUTES.COOKIES} className="hover:text-secondary-fixed transition-colors">Política de cookies</Link></li>
+              <li><Link href={ROUTES.TERMS} className="hover:text-secondary-fixed transition-colors">Términos y condiciones</Link></li>
             </ul>
           </div>
+          <div className="lg:col-span-3">
+            <h5 className="mb-2 font-label-md text-label-md font-bold uppercase text-white">Ubicación</h5>
+            <p className="mb-1 text-sm leading-6 text-surface-variant opacity-80">
+              Trujillo, La Libertad, Perú
+            </p>
+            <p className="text-sm leading-6 text-surface-variant opacity-80">
+              contacto@devsa.pe<br/>
+              +51 955 594 411
+            </p>
+          </div>
         </div>
-
-        <div className="mt-12 border-t border-secondary/10 pt-6 text-sm text-secondary">
-          <p>&copy; {currentYear} {APP_NAME}. Todos los derechos reservados.</p>
+        <div className="mt-5 flex flex-col items-start justify-between gap-2 border-t border-outline/10 pt-3 md:flex-row md:items-center">
+          <p className="text-xs text-surface-variant opacity-60">
+            &copy; {currentYear} DESARROLLO ESTRATEGIA SOLUCIONES AVANZADAS S.A.C. Trujillo, Peru. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
@@ -72,3 +64,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

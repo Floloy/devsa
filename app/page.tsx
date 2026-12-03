@@ -1,136 +1,312 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import type { Metadata } from 'next';
-import { BarChart2, CheckCircle2, FileText, Users } from 'lucide-react';
-import MisionVisionSlider from '@/components/ui/MisionVisionSlider';
-import SectionContainer from '@/components/ui/SectionContainer';
-import SectionHeading from '@/components/ui/SectionHeading';
-import ServiceCard from '@/components/ui/ServiceCard';
-import { ROUTES } from '@/lib/constants';
-import { buildMetadata } from '@/lib/seo';
+import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
+
+import SectionContainer from "@/components/ui/SectionContainer";
+import ServiceCard from "@/components/ui/ServiceCard";
+import HeroCarousel from "@/components/home/HeroCarousel";
+
+import { ROUTES } from "@/lib/constants";
+import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Inicio',
+  title: "Inicio",
   description:
-    'Contadora pública en Perú. Tu negocio ordenado, tus impuestos al día y tu tranquilidad garantizada.',
-  path: '/',
-  image: '/images/og-default.svg',
+    "DEVSA | Consultoría de TI en Perú. Arquitectura de software que impulsa el futuro empresarial.",
+  path: "/",
+  image: "/images/og-default.svg",
 });
-
-const serviceCards = [
-  {
-    icon: <BarChart2 size={26} strokeWidth={1.8} />,
-    title: '¿Quieres evitar multas y pagos de más a SUNAT?',
-    description:
-      'Gestiono tus declaraciones mensuales y anuales para que cumplas puntualmente sin multas ni sorpresas.',
-  },
-  {
-    icon: <FileText size={26} strokeWidth={1.8} />,
-    title: '¿Pierdes clientes por no emitir facturas correctamente?',
-    description:
-      'Emito correctamente tus comprobantes electrónicos para que no pierdas ninguna venta.',
-  },
-  {
-    icon: <Users size={26} strokeWidth={1.8} />,
-    title: '¿Tienes empleados y no sabes cómo pagarles bien?',
-    description:
-      'Calculo CTS, gratificaciones y ESSALUD para que cumplas con tus trabajadores sin errores.',
-  },
-];
 
 export default function HomePage() {
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="w-full bg-[#FFF7ED]">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-2 px-4 pt-0 pb-3 sm:px-6 md:grid-cols-2 md:gap-6 md:pt-0 md:pb-6 lg:px-8">
-          <div className="order-first flex justify-center md:order-last md:justify-end">
-            <div className="relative h-[240px] w-[240px] sm:h-[260px] sm:w-[260px] md:h-[420px] md:w-[360px] lg:h-[500px] lg:w-[420px]">
-              <Image
-                src="/images/contador.png"
-                alt="Graciela Quipuzco Sánchez - Contadora Pública en Perú"
-                fill
-                sizes="(min-width: 1024px) 420px, (min-width: 768px) 360px, 240px"
-                className="-translate-y-2 rounded-2xl object-contain object-top md:-translate-y-3 md:rounded-none"
-                priority
-              />
+      <HeroCarousel />
+            {/* ================= WHY CHOOSE US ================= */}
+
+      <section className="bg-primary py-24 lg:py-32 text-on-primary overflow-hidden">
+
+        <div className="container mx-auto">
+
+          <div className="grid lg:grid-cols-2 gap-24 items-center">
+
+            {/* Imagen */}
+
+            <div className="relative order-2 lg:order-1">
+
+              <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+
+                <Image
+                  src="/images/Equipo.jpg"
+                  alt="Equipo de desarrolladores de DEVSA trabajando juntos en sus laptops"
+                  fill
+                  sizes="(min-width: 1024px) 1100px, 100vw"
+                  quality={90}
+                  className="object-cover"
+                />
+
+              </div>
+
             </div>
+
+            {/* Texto */}
+
+            <div className="order-1 lg:order-2">
+
+              <span className="uppercase tracking-[.35em] text-secondary-container font-semibold">
+
+                ¿Por qué elegir DEVSA?
+
+              </span>
+
+              <h2 className="mt-6 text-5xl font-bold leading-tight">
+
+                Transformamos desafíos tecnológicos en ventajas competitivas.
+
+              </h2>
+
+              <div className="mt-14 space-y-10">
+
+                {[
+                  {
+                    number: "01",
+                    title: "Mentalidad de Socio",
+                    description:
+                      "Trabajamos como parte de su empresa para entender el negocio y proponer soluciones con impacto real.",
+                  },
+                  {
+                    number: "02",
+                    title: "Desarrolladores con Experiencia",
+                    description:
+                      "Nuestro equipo cuenta con amplia experiencia en proyectos empresariales de alta complejidad.",
+                  },
+                  {
+                    number: "03",
+                    title: "Calidad Internacional",
+                    description:
+                      "Aplicamos estándares globales en arquitectura, seguridad, calidad y desarrollo de software.",
+                  },
+                  {
+                    number: "04",
+                    title: "Inteligencia Artificial Aplicada",
+                    description:
+                      "Integramos IA en nuestros procesos para acelerar la entrega, automatizar tareas repetitivas y resolver problemas complejos con mayor rapidez y precisión.",
+                  },
+                ].map((item) => (
+
+                  <div
+                    key={item.number}
+                    className="flex gap-6"
+                  >
+
+                    <div className="h-14 w-14 shrink-0 rounded-xl border border-secondary-container flex items-center justify-center font-bold text-secondary-container">
+
+                      {item.number}
+
+                    </div>
+
+                    <div>
+
+                      <h3 className="text-2xl font-semibold">
+
+                        {item.title}
+
+                      </h3>
+
+                      <p className="mt-2 text-white/70 leading-8">
+
+                        {item.description}
+
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </div>
+
           </div>
 
-          <div className="order-last flex flex-col items-center gap-0 text-center md:order-first md:items-center md:gap-0 md:text-center">
-            <Image
-              src="/images/logo-gqs.png"
-              alt="Logo GQS"
-              width={440}
-              height={440}
-              sizes="(min-width: 1024px) 440px, (min-width: 768px) 320px, 180px"
-              quality={100}
-              className="-mt-6 md:-mt-3 lg:-mt-30 w-[180px] md:w-[320px] lg:w-[440px] h-auto"
-              priority
-            />
+        </div>
 
-            <h1 className="-mt-8 md:-mt-12 lg:-mt-16 font-serif text-sm font-bold tracking-tight text-dark md:text-base lg:text-lg">
-              Tu contadora de confianza
-            </h1>
+      </section>
 
-            <p className="max-w-xl text-[11px] leading-5 text-secondary md:text-xs lg:text-sm">
-              Deja de enredarte con SUNAT, de preocuparte por multas o de perder tiempo en trámites que no entiendes.
-              Conmigo llevas tus cuentas al día, cumples con tus obligaciones y te enfocas en hacer crecer tu negocio.
-            </p>
+      {/* ================= STATS ================= */}
 
-            <div className="mt-3 h-1 w-10 rounded-full bg-primary" />
+      <section className="bg-surface-container-low py-16">
+
+        <div className="container mx-auto">
+
+          <div className="grid gap-8 md:grid-cols-3">
+
+            {[
+              {
+                number: "<48h",
+                label: "Respuesta rápida",
+                detail: "Primer contacto y orientación comercial",
+              },
+              {
+                number: "IA +",
+                label: "Inteligencia artificial",
+                detail: "Automatización y soluciones inteligentes",
+              },
+              {
+                number: "360°",
+                label: "Soluciones tecnológicas",
+                detail: "Software, consultoría e infraestructura",
+              },
+            ].map((item) => (
+
+              <div
+                key={item.label}
+                className="rounded-2xl border border-outline-variant bg-white p-10 text-center shadow-sm"
+              >
+
+                <h3 className="text-4xl font-bold text-secondary">
+
+                  {item.number}
+
+                </h3>
+
+                <p className="mt-3 uppercase tracking-widest text-sm text-on-surface-variant">
+
+                  {item.label}
+
+                </p>
+                <p className="mt-2 text-sm text-on-surface-variant">
+
+                  {item.detail}
+
+                </p>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* ================= SERVICIOS ================= */}
+
+      <SectionContainer>
+
+        <div className="flex flex-col lg:flex-row justify-between items-end gap-10 mb-20">
+
+          <div className="max-w-3xl">
+
+            <span className="uppercase tracking-[.3em] text-secondary font-semibold">
+
+              Nuestras Capacidades
+
+            </span>
+
+            <h2 className="mt-5 text-5xl font-bold text-primary leading-tight">
+
+              Soluciones de ingeniería para empresas modernas.
+
+            </h2>
+
+          </div>
+
+          <p className="max-w-md text-lg leading-8 text-on-surface-variant">
+
+            Creamos plataformas tecnológicas escalables que ayudan a las
+            organizaciones a crecer con seguridad, velocidad y eficiencia.
+
+          </p>
+
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-3">
+
+          <ServiceCard
+            icon="settings_suggest"
+            title="Consultoría IT"
+            description="Auditorías, arquitectura empresarial y transformación digital."
+            features={[
+              "Arquitectura",
+              "Seguridad",
+              "Gobierno TI",
+            ]}
+          />
+
+          <ServiceCard
+            icon="cloud"
+            title="Cloud Computing"
+            description="Migración y optimización de infraestructura en AWS y Azure."
+            features={[
+              "AWS",
+              "Azure",
+              "DevOps",
+            ]}
+          />
+
+          <ServiceCard
+            icon="terminal"
+            title="Software Factory"
+            description="Desarrollo de aplicaciones web y móviles de misión crítica."
+            features={[
+              "React",
+              "Spring Boot",
+              "Microservicios",
+            ]}
+          />
+
+        </div>
+
+      </SectionContainer>
+
+      {/* ================= CTA ================= */}
+
+      <SectionContainer background="white">
+
+        <div className="rounded-3xl bg-surface-container border border-outline-variant p-12 md:p-20 text-center shadow-soft">
+
+          <h2 className="text-5xl font-bold text-primary">
+
+            ¿Listo para transformar su empresa?
+
+          </h2>
+
+          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-on-surface-variant">
+
+            Conversemos sobre cómo nuestras soluciones pueden optimizar
+            sus procesos, reducir costos y acelerar el crecimiento de su organización.
+
+          </p>
+
+          <div className="mt-12 flex flex-col sm:flex-row justify-center gap-5">
 
             <Link
               href={ROUTES.CONTACT}
-              className="mt-4 inline-flex h-11 items-center justify-center rounded-full border-2 border-primary px-7 text-sm font-semibold text-primary transition-colors duration-200 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 md:h-12 md:text-base"
+              className="inline-flex items-center justify-center rounded-xl bg-primary px-10 py-5 text-on-primary font-semibold shadow-lg hover:scale-105 transition"
             >
-              Contáctame
+
+              Agendar Consultoría
+
             </Link>
-          </div>
-        </div>
-      </section>
 
-      <section className="bg-surface py-8 md:py-10">
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-5 px-4 text-center sm:px-6 md:flex-row md:flex-wrap md:justify-center md:gap-8 lg:px-8">
-          <div className="flex items-center gap-2 font-semibold text-dark">
-            <CheckCircle2 size={20} className="text-primary" />
-            <span>Sin multas de SUNAT</span>
+            <Link
+              href={ROUTES.SERVICES}
+              className="inline-flex items-center justify-center rounded-xl border border-outline bg-white px-10 py-5 font-semibold hover:bg-surface-container-high transition"
+            >
+
+              Ver Servicios
+
+            </Link>
+
           </div>
-          <div className="flex items-center gap-2 font-semibold text-dark">
-            <CheckCircle2 size={20} className="text-primary" />
-            <span>Sin errores en planillas</span>
-          </div>
-          <div className="flex items-center gap-2 font-semibold text-dark">
-            <CheckCircle2 size={20} className="text-primary" />
-            <span>Sin perder tiempo en trámites</span>
-          </div>
+
         </div>
 
-        <div className="mt-8 px-4 sm:px-6 lg:px-8">
-          <MisionVisionSlider />
-        </div>
-      </section>
-
-      {/* ── ¿En qué te puedo ayudar? ─────────────────────────────────────── */}
-      <SectionContainer background="white" width="xl">
-        <SectionHeading
-          eyebrow="Servicios"
-          title="¿En qué te puedo ayudar?"
-          subtitle="Soluciones contables para MYPEs en Perú"
-          alignment="center"
-        />
-
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {serviceCards.map((card) => (
-            <ServiceCard
-              key={card.title}
-              icon={card.icon}
-              title={card.title}
-              description={card.description}
-            />
-          ))}
-        </div>
       </SectionContainer>
+
     </>
   );
 }

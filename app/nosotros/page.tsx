@@ -1,97 +1,74 @@
-import Image from 'next/image';
 import type { Metadata } from 'next';
-import Card from '@/components/ui/Card';
-import SectionContainer from '@/components/ui/SectionContainer';
-import SectionHeading from '@/components/ui/SectionHeading';
+import Image from 'next/image';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Nosotros',
   description:
-    'Conoce la historia, misión, visión y equipo de nuestra empresa de servicios en Perú.',
+    'Conoce a DEVSA, equipo de desarrollo de software en Trujillo, Peru, especializado en soluciones tecnologicas para profesionales y empresas.',
   path: '/nosotros',
-  image: '/images/nosotros-hero.svg',
+  image: '/images/og-default.svg',
 });
-
-const team = [
-  { name: 'María Torres', role: 'Directora General' },
-  { name: 'Luis Rojas', role: 'Líder de Operaciones' },
-  { name: 'Ana Valverde', role: 'Consultora Senior' },
-  { name: 'Diego Salas', role: 'Especialista de Servicio' },
-];
 
 export default function NosotrosPage() {
   return (
-    <>
-      <SectionContainer className="pt-14 md:pt-20">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="space-y-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-secondary">Nosotros</p>
-            <h1 className="font-serif text-5xl font-semibold tracking-tight text-dark md:text-6xl">
-              Un equipo peruano comprometido con generar valor sostenible.
-            </h1>
-            <p className="text-base leading-8 text-secondary md:text-lg">
-              Nacimos como una empresa orientada a resolver desafíos operativos con un enfoque
-              humano, profesional y cercano para cada cliente.
-            </p>
-          </div>
-
+    <section className="relative min-h-screen overflow-hidden bg-primary text-on-primary">
+        <div className="absolute inset-0">
           <Image
-            src="/images/nosotros-hero.svg"
-            alt="Equipo profesional de empresa de servicios en Perú"
-            width={720}
-            height={500}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="h-auto w-full rounded-3xl border border-white/80 bg-surface shadow-elevated"
+            src="/images/NosotrosFondo.webp"
+            alt="Vista aérea de la ciudad peruana donde DEVSA acompaña a sus clientes"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover animate-rise-in"
           />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#0a192f_0%,rgba(10,25,47,0.98)_42%,rgba(10,25,47,0.78)_68%,rgba(10,25,47,0.25)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(95,251,214,0.2),transparent_34%)]" />
         </div>
-      </SectionContainer>
 
-      <SectionContainer background="white" width="xl">
-        <SectionHeading
-          title="Nuestra historia"
-          subtitle="Comenzamos apoyando negocios locales y hoy acompañamos organizaciones de distintos sectores a nivel nacional."
-        />
-      </SectionContainer>
+        <div className="relative z-10 min-h-screen px-5 pb-20 pt-28 sm:px-8 lg:px-12 lg:pt-32">
+          <div className="container mx-auto px-5 sm:px-8 lg:px-12">
+            <div className="max-w-3xl animate-reveal-up">
+              <span className="font-label-sm text-label-sm text-secondary-container uppercase tracking-widest mb-4 block">
+                Sobre Nosotros
+              </span>
+              <div className="max-w-2xl space-y-4 text-sm font-medium leading-[1.7] text-[#E2E8F0] sm:text-base animate-reveal-up-delay">
+                <p>
+                  Somos un equipo de desarrollo de software ubicado en Trujillo, Perú, comprometido con acercar la tecnología a profesionales, emprendedores y empresas que buscan crecer y mejorar su forma de trabajar.
+                </p>
+                <p>
+                  Trabajamos junto a profesionales independientes y negocios de todos los sectores, desde abogados y contadores hasta micro y pequeñas empresas, desarrollando soluciones tecnológicas adaptadas a sus necesidades reales.
+                </p>
+              </div>
+            </div>
 
-      <SectionContainer width="xl">
-        <div className="grid gap-6 md:grid-cols-2">
-          <Card variant="benefit" title="Misión">
-            Brindar servicios de alta calidad que impulsen el crecimiento de nuestros clientes con
-            soluciones claras, oportunas y alineadas a sus metas.
-          </Card>
-          <Card variant="benefit" title="Visión">
-            Ser una empresa referente en Perú por su excelencia operativa, innovación y cercanía
-            en la experiencia de servicio.
-          </Card>
+            <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2 animate-reveal-up-delay">
+              <article className="rounded-2xl border border-white/25 bg-white/90 p-8 text-on-surface shadow-2xl backdrop-blur-md md:p-10">
+                <span className="mb-4 block font-label-md text-label-md uppercase tracking-widest text-secondary">
+                  Misión
+                </span>
+                <h2 className="mb-5 font-headline-lg text-headline-lg text-primary">
+                  Impulsar el crecimiento tecnológico
+                </h2>
+                <p className="font-body-md text-body-md text-on-surface-variant">
+                  Impulsar el crecimiento de profesionales y empresas peruanas mediante soluciones tecnológicas accesibles, eficientes y a medida, simplificando procesos y convirtiendo ideas en herramientas que generen valor.
+                </p>
+              </article>
+
+              <article className="rounded-2xl border border-white/25 bg-white/90 p-8 text-on-surface shadow-2xl backdrop-blur-md md:p-10">
+                <span className="mb-4 block font-label-md text-label-md uppercase tracking-widest text-secondary">
+                  Visión
+                </span>
+                <h2 className="mb-5 font-headline-lg text-headline-lg text-primary">
+                  Ser el aliado tecnológico de referencia
+                </h2>
+                <p className="font-body-md text-body-md text-on-surface-variant">
+                  Ser un aliado tecnológico de referencia para profesionales y empresas del Perú, reconocidos por nuestra cercanía, calidad de desarrollo y capacidad para transformar necesidades en soluciones innovadoras.
+                </p>
+              </article>
+            </div>
+          </div>
         </div>
-      </SectionContainer>
-
-      <SectionContainer background="white" width="xl">
-        <SectionHeading
-          eyebrow="Equipo"
-          title="Personas detrás del servicio"
-          subtitle="Profesionales con experiencia en gestión, estrategia y atención al cliente."
-        />
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {team.map((member, index) => (
-            <Card key={member.name} variant="default" className="text-center">
-              <Image
-                src="/images/equipo-avatar.svg"
-                alt={`Foto de ${member.name}`}
-                width={120}
-                height={120}
-                sizes="96px"
-                className="mx-auto mb-4 h-24 w-24 rounded-full border border-primary/20"
-                priority={index === 0}
-              />
-              <h2 className="font-serif text-2xl font-semibold text-dark">{member.name}</h2>
-              <p className="mt-1 text-sm text-secondary">{member.role}</p>
-            </Card>
-          ))}
-        </div>
-      </SectionContainer>
-    </>
+      </section>
   );
 }
