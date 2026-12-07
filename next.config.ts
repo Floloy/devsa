@@ -32,14 +32,6 @@ const nextConfig: NextConfig = {
   // Headers de seguridad OWASP
   headers: async () => {
     const customHeaders: NonNullable<Awaited<ReturnType<NonNullable<NextConfig['headers']>>>> = [];
-    const isDevelopment = process.env.NODE_ENV !== "production";
-    const scriptSources = [
-      "'self'",
-      "'unsafe-inline'",
-      ...(isDevelopment ? ["'unsafe-eval'"] : []),
-      "https://challenges.cloudflare.com",
-    ].join(" ");
-
     if (process.env.NODE_ENV === "production") {
       customHeaders.push({
         source: "/_next/static/:path*",
@@ -66,12 +58,6 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          // CSP (Content Security Policy) - previene XSS
-          {
-            key: "Content-Security-Policy",
-            value:
-              `default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src ${scriptSources}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss: https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none';`,
-          },
           // X-Frame-Options - previene clickjacking (DENY = no puede ser embebido)
           {
             key: "X-Frame-Options",

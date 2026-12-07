@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
 
 # next.js
 /.next/
@@ -24,6 +26,8 @@
 .DS_Store
 *.pem
 *.md
+!README.md
+!SECURITY-REVIEW.md
 
 # editor and local assistant files
 /.vscode/

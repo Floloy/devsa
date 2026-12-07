@@ -28,11 +28,10 @@ const globalRateLimitStore =
   globalRateLimitStore;
 
 function getClientIp(request: Request): string {
-  const forwardedFor = request.headers.get('x-forwarded-for');
-  const realIp = request.headers.get('x-real-ip');
   const cfConnectingIp = request.headers.get('cf-connecting-ip');
+  const vercelForwardedFor = request.headers.get('x-vercel-forwarded-for');
 
-  return sanitizeIp(forwardedFor ?? realIp ?? cfConnectingIp ?? '');
+  return sanitizeIp(cfConnectingIp ?? vercelForwardedFor ?? '');
 }
 
 function getRateLimitKey(request: Request, ip: string): string {
@@ -114,6 +113,25 @@ export async function POST(request: Request): Promise<NextResponse> {
   const contactFromEmail = process.env['CONTACT_FROM_EMAIL'];
 
   try {
+    const origin = request.headers.get('origin');
+    const host = request.headers.get('host');
+
+    if (origin && host) {
+      try {
+        if (new URL(origin).host !== host) {
+          return NextResponse.json(
+            { success: false, message: CONTACT_ERROR_MESSAGES.BAD_REQUEST },
+            { status: 403 },
+          );
+        }
+      } catch {
+        return NextResponse.json(
+          { success: false, message: CONTACT_ERROR_MESSAGES.BAD_REQUEST },
+          { status: 400 },
+        );
+      }
+    }
+
     if (!request.headers.get('content-type')?.toLowerCase().includes('application/json')) {
       return NextResponse.json(
         { success: false, message: CONTACT_ERROR_MESSAGES.BAD_REQUEST },
